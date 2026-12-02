@@ -116,6 +116,8 @@ function renderRows(rows, status) {
             <summary>View statement</summary>
             <p>${escapeHtml(row.statement)}</p>
             <p><strong>Portfolio:</strong> ${escapeHtml(row.portfolio_links || '—')}</p>
+            <p><strong>Publication URL:</strong> ${escapeHtml(row.publication_url || "—")}</p>
+            <p><strong>Source:</strong> ${escapeHtml(row.source || "direct")} &middot; <strong>Video ID check consent:</strong> ${row.identity_consent ? "yes" : "no"}</p>
             ${credential}
           </details>
           <input id="${notesId}" class="input admin-notes" type="text" placeholder="Admin notes (optional)" value="${escapeHtml(row.admin_notes || '')}">

@@ -29,6 +29,11 @@ function showStatus(title, bodyLines) {
 
 async function submitApplication(form) {
   const payload = Object.fromEntries(new FormData(form).entries());
+  const params = new URLSearchParams(window.location.search);
+  const source = (params.get('source') || params.get('ref') || '').trim().toLowerCase();
+  if (/^[a-z0-9][a-z0-9-]{0,39}$/.test(source)) {
+    payload.source = source;
+  }
 
   const response = await fetch('/api/apply', {
     method: 'POST',
@@ -40,7 +45,9 @@ async function submitApplication(form) {
 
   if (!response.ok) {
     const { error } = await response.json().catch(() => ({ error: 'Unable to submit the application.' }));
-    throw new Error(error || 'Unable to submit the application.');
+    const err = new Error(error || 'Unable to submit the application.');
+    err.userMessage = response.status === 400 || response.status === 429 ? error : '';
+    throw err;
   }
 
   return response.json();
@@ -56,12 +63,12 @@ if (applyForm) {
       showStatus('Application Received', [
         'Your submission has been successfully delivered to the Virelian Registry.',
         `Application ID: ${result.application_id}`,
-        'Our review committee will evaluate your credentials and contact you if additional information is required.'
+        'We will review your application and contact you by email. If it moves forward, we will schedule a short live video call to confirm your identity.'
       ]);
       applyForm.reset();
     } catch (error) {
       showStatus('Submission Error', [
-        'We were unable to submit your application. Please try again shortly.'
+        error.userMessage || 'We were unable to submit your application. Please try again shortly.'
       ]);
     }
   });
