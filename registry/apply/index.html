@@ -25,13 +25,14 @@
 				<p>Applicants must demonstrate independent journalism activity, adherence to professional ethics, and a verifiable body of work.</p>
 				<h2 class="section-title section-gap">Required Materials</h2>
 				<ul>
-					<li>Proof of identity and location.</li>
+					<li>Your full name and location, confirmed in a short live video check after you apply. Do not upload or email ID documents; we do not collect or store them.</li>
 					<li>Portfolio links to recent work.</li>
 					<li>Professional role and primary beat.</li>
 					<li>Statement of editorial standards and accountability.</li>
 				</ul>
 				<h2 class="section-title section-gap">Review Process</h2>
 				<p>Submissions are reviewed for documentation completeness, ethics alignment, and professional history. Additional verification may be requested.</p>
+				<p><strong>A Virelian credential is not a government-issued press pass.</strong> It does not grant access to events, venues, or officials.</p>
 				<h2 class="section-title section-gap">Timelines</h2>
 				<p>Initial reviews are typically completed within 30 business days.</p>
 
@@ -72,9 +73,20 @@
 						<textarea id="portfolio_links" name="portfolio_links" class="textarea" required></textarea>
 					</div>
 					<div class="field">
-						<label for="statement">Statement</label>
-						<textarea id="statement" name="statement" class="textarea" required></textarea>
+						<label for="publication_url">Publication / newsletter URL (optional)</label>
+						<input id="publication_url" name="publication_url" class="input" type="url" maxlength="500" placeholder="https://" />
 					</div>
+					<div class="field">
+						<label for="statement">Statement</label>
+						<textarea id="statement" name="statement" class="textarea" maxlength="4000" minlength="20" required></textarea>
+					</div>
+					<div class="field">
+						<label for="identity_consent">
+							<input id="identity_consent" name="identity_consent" type="checkbox" required />
+							I agree to a short live video call to confirm my identity. I understand Virelian will not collect or store copies of my ID.
+						</label>
+					</div>
+					<input id="source" name="source" type="hidden" value="" />
 					<input name="company" type="text" autocomplete="off" tabindex="-1" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
 					<button type="submit" class="btn btn-primary">Submit application</button>
 					<div id="applyStatus" class="card panel" hidden></div>
